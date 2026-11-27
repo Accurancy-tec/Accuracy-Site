@@ -213,6 +213,6 @@
 
 <script src="js/password-toggle.js?v=1"></script>
 <script src="js/usuario.js?v=5"></script>
-<script src="js/mascara.js?v=3"></script>
+<script src="js/mascara.js?v=4"></script>
 </body>
 </html>

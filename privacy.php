@@ -46,7 +46,7 @@
 
     <h2>2. Quais dados coletamos</h2>
     <ul>
-        <li><strong>Cadastro:</strong> nome, e-mail e senha (guardada de forma criptografada, com hash). Telefone, CPF e foto de perfil, se você escolher informar.</li>
+        <li><strong>Cadastro:</strong> nome, e-mail e senha (guardada de forma criptografada, com hash). Telefone e foto de perfil, se você escolher informar.</li>
         <li><strong>Login com Google:</strong> nome e e-mail da sua conta Google, se você usar essa opção.</li>
         <li><strong>Uso do simulador:</strong> carteiras, operações, metas, favoritos, notificações e progresso nos cursos.</li>
         <li><strong>Sessões:</strong> tipo de aparelho, navegador ou sistema e a data do último acesso, para mostrar a lista de aparelhos conectados e permitir desconectá-los.</li>

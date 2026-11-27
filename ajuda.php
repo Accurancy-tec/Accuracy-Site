@@ -48,8 +48,8 @@
                 <h2>Conta e cadastro</h2>
 
                 <details>
-                    <summary>Preciso informar CPF para criar a conta?</summary>
-                    <p>Não. O cadastro pede só nome, e-mail e senha. O telefone é opcional e pode ser adicionado depois, em <a href="perfil.php">Perfil</a>.</p>
+                    <summary>Quais dados preciso informar para criar a conta?</summary>
+                    <p>Só nome, e-mail e senha. O telefone é opcional e pode ser adicionado depois, em <a href="perfil.php">Perfil</a>.</p>
                 </details>
 
                 <details>

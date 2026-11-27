@@ -128,13 +128,6 @@ body.v2 .v2-fields .info-row .info-content p {
     white-space: nowrap;
 }
 
-body.v2 .v2-fields .info-row.locked .info-content p::after {
-    content: "🔒";
-    margin-left: auto;
-    font-size: 11px;
-    opacity: .55;
-}
-
 body.v2 .v2-profile-main .v2-btn.edit-btn {
     padding: 9px 16px;
     border-radius: 8px;
@@ -408,14 +401,6 @@ body.v2 .v2-profile-main .v2-btn.edit-btn {
     font-size: 10px;
     color: var(--vermelho);
     margin-top: -2px;
-}
-
-.profile-edit-lock-hint {
-    font-size: 10px;
-    color: var(--texto-fraco);
-    display: flex;
-    align-items: center;
-    gap: 4px;
 }
 
 /* =========================================

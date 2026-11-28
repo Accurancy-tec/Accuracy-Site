@@ -14,7 +14,7 @@ $estilosPagina = $estilosPagina ?? [];
 <meta name="theme-color" content="#060b18">
 <title><?= htmlspecialchars($tituloPagina) ?> - Accuracy</title>
 
-<link rel="preconnect" href="https://accuracyappapi.onrender.com" crossorigin>
+<link rel="preconnect" href="https://tcc3edsmodetecgr2.websiteseguro.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">

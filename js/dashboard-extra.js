@@ -16,7 +16,7 @@
 
     "use strict";
 
-    const API_BASE_URL = "https://accuracyappapi.onrender.com";
+    const API_BASE_URL = window.ACCURACY_API_URL || "https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi";
 
     if (typeof ResumoCarteiras === "undefined") {
 
@@ -495,7 +495,7 @@
 
     "use strict";
 
-    const API_BASE_URL = "https://accuracyappapi.onrender.com";
+    const API_BASE_URL = window.ACCURACY_API_URL || "https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi";
 
     const cards = document.querySelectorAll(".grid .card");
 

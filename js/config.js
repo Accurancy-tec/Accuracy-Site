@@ -12,7 +12,7 @@
 (function () {
     "use strict";
 
-    const API_PUBLICADA = "https://accuracyappapi.onrender.com";
+    const API_PUBLICADA = "https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi";
 
     let escolhida = "";
     try {
@@ -21,7 +21,8 @@
         escolhida = "";
     }
 
-    window.ACCURACY_API_URL = /^https?:\/\/[^\s/]+(:\d+)?$/.test(escolhida)
+    // Endereço sem barra no fim; pode ter uma pasta (ex.: https://dominio/accuracyApi).
+    window.ACCURACY_API_URL = /^https?:\/\/[^\s/]+(:\d+)?(\/[^\s?#]*[^\s?#/])?$/.test(escolhida)
         ? escolhida
         : API_PUBLICADA;
 })();

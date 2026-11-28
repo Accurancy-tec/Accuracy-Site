@@ -600,7 +600,7 @@
 
 <?php include __DIR__ . "/includes/scripts-app.php"; ?>
 <script src="js/password-toggle.js?v=1"></script>
-<script src="js/perfil.js?v=11"></script>
+<script src="js/perfil.js?v=12"></script>
 <script src="js/devices.js?v=2"></script>
 </body>
 </html>

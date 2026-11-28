@@ -670,21 +670,21 @@ profileEditForm.addEventListener("submit", async event => {
 
     try {
         const dados = await requisicaoPerfil(
-            "atualizar-perfil",
+            "perfilAtualizar",
             {
-                nome,
-                telefone
+                nome_usuario: nome,
+                telefone_usuario: telefone
             }
         );
 
+        const usuarioApi = dados.user || {};
         const anterior = loadProfile();
 
         const atualizado = {
-            nome: dados.perfil?.nome || nome,
+            nome: usuarioApi.nome_usuario || nome,
             email: anterior.email,
-            telefone: formatarTelefone(
-                dados.perfil?.telefone ?? telefone
-            )
+            // A API devolve o telefone já formatado (null quando não há telefone).
+            telefone: usuarioApi.telefone_formatado ?? formatarTelefone(telefone)
         };
 
         localStorage.setItem(
@@ -692,13 +692,12 @@ profileEditForm.addEventListener("submit", async event => {
             JSON.stringify(atualizado)
         );
 
-        const usuario = lerJSON("usuario");
-        usuario.nome_usuario = atualizado.nome;
-        usuario.telefone_usuario = atualizado.telefone;
-
         localStorage.setItem(
             "usuario",
-            JSON.stringify(usuario)
+            JSON.stringify({
+                ...lerJSON("usuario"),
+                ...usuarioApi
+            })
         );
 
         applyProfile(atualizado);

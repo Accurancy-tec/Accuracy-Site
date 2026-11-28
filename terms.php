@@ -65,7 +65,7 @@
 
     <h2>4. Sua conta</h2>
     <ul>
-        <li>Para criar uma conta, informe nome, e-mail e senha. Telefone e CPF são opcionais.</li>
+        <li>Para criar uma conta, informe nome, e-mail e senha. O telefone é opcional.</li>
         <li>Mantenha sua senha em sigilo. Você é responsável pelo que for feito com a sua conta.</li>
         <li>Em <em>Perfil &gt; Aparelhos conectados</em> você vê onde a conta está aberta e pode desconectar qualquer aparelho.</li>
         <li>Se esquecer a senha, use a opção "Esqueci minha senha" para receber um código por e-mail.</li>

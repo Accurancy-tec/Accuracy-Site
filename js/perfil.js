@@ -44,7 +44,6 @@ const profileEditForm = $("profileEditForm");
 const editNome = $("editNome");
 const editEmail = $("editEmail");
 const editTelefone = $("editTelefone");
-const editCpf = $("editCpf");
 const editEmailError = $("editEmailError");
 
 const profileEditAvatarImg = $("profileEditAvatarImg");
@@ -111,19 +110,6 @@ async function requisicaoPerfil(rota, corpo = null, formData = false) {
     return dados;
 }
 
-function formatarCpf(valor) {
-    const digitos = String(valor || "").replace(/\D/g, "");
-
-    if (digitos.length === 11) {
-        return digitos.replace(
-            /(\d{3})(\d{3})(\d{3})(\d{2})/,
-            "$1.$2.$3-$4"
-        );
-    }
-
-    return String(valor || "");
-}
-
 function formatarTelefone(valor) {
     const digitos = String(valor || "").replace(/\D/g, "");
 
@@ -165,9 +151,6 @@ function getDefaultProfile() {
                global.email || "",
         telefone: formatarTelefone(
             usuario.telefone_usuario || usuario.telefone || ""
-        ),
-        cpf: formatarCpf(
-            usuario.cpf_usuario || usuario.cpf || ""
         )
     };
 }
@@ -179,8 +162,7 @@ function loadProfile() {
     return {
         nome: base.nome || salvo.nome || "",
         email: base.email || salvo.email || "",
-        telefone: salvo.telefone || base.telefone || "",
-        cpf: salvo.cpf || base.cpf || ""
+        telefone: salvo.telefone || base.telefone || ""
     };
 }
 
@@ -210,8 +192,7 @@ function applyProfile(data) {
         const mapa = {
             "Nome": data.nome,
             "E-mail": data.email,
-            "Telefone": data.telefone,
-            "CPF": data.cpf
+            "Telefone": data.telefone
         };
 
         if (Object.prototype.hasOwnProperty.call(mapa, campo)) {
@@ -282,9 +263,8 @@ async function carregarPerfilDaApi() {
         const perfil = {
             nome: usuario.nome_usuario || anterior.nome || "",
             email: usuario.email_usuario || anterior.email || "",
-            // A API devolve o telefone já formatado e o CPF mascarado (o documento inteiro não sai do servidor).
-            telefone: usuario.telefone_formatado || "",
-            cpf: usuario.cpf_mascarado || ""
+            // A API devolve o telefone já formatado.
+            telefone: usuario.telefone_formatado || ""
         };
 
         const usuarioAnterior = lerJSON("usuario");
@@ -626,7 +606,6 @@ function openProfileEditModal() {
     editNome.value = perfil.nome;
     editEmail.value = perfil.email;
     editTelefone.value = perfil.telefone;
-    editCpf.value = perfil.cpf;
 
     clearEmailError();
 
@@ -691,22 +670,21 @@ profileEditForm.addEventListener("submit", async event => {
 
     try {
         const dados = await requisicaoPerfil(
-            "atualizar-perfil",
+            "perfilAtualizar",
             {
-                nome,
-                telefone
+                nome_usuario: nome,
+                telefone_usuario: telefone
             }
         );
 
+        const usuarioApi = dados.user || {};
         const anterior = loadProfile();
 
         const atualizado = {
-            nome: dados.perfil?.nome || nome,
+            nome: usuarioApi.nome_usuario || nome,
             email: anterior.email,
-            telefone: formatarTelefone(
-                dados.perfil?.telefone ?? telefone
-            ),
-            cpf: anterior.cpf
+            // A API devolve o telefone já formatado (null quando não há telefone).
+            telefone: usuarioApi.telefone_formatado ?? formatarTelefone(telefone)
         };
 
         localStorage.setItem(
@@ -714,13 +692,12 @@ profileEditForm.addEventListener("submit", async event => {
             JSON.stringify(atualizado)
         );
 
-        const usuario = lerJSON("usuario");
-        usuario.nome_usuario = atualizado.nome;
-        usuario.telefone_usuario = atualizado.telefone;
-
         localStorage.setItem(
             "usuario",
-            JSON.stringify(usuario)
+            JSON.stringify({
+                ...lerJSON("usuario"),
+                ...usuarioApi
+            })
         );
 
         applyProfile(atualizado);

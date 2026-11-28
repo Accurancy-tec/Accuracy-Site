@@ -5,7 +5,7 @@
 <head>
     <?php
     $tituloPagina = "Perfil";
-    $estilosPagina = ["css/dashboard.css?v=2", "css/perfil-v2.css?v=12", "css/password-toggle.css?v=1"];
+    $estilosPagina = ["css/dashboard.css?v=2", "css/perfil-v2.css?v=13", "css/password-toggle.css?v=1"];
     include __DIR__ . "/includes/head-app.php";
     ?>
 </head>
@@ -97,13 +97,6 @@
                             <div class="info-row">
                                 <div class="info-content">
                                     <span>Telefone</span>
-                                    <p>—</p>
-                                </div>
-                            </div>
-
-                            <div class="info-row locked">
-                                <div class="info-content">
-                                    <span>CPF</span>
                                     <p>—</p>
                                 </div>
                             </div>
@@ -421,21 +414,6 @@
                         placeholder="(11) 98765-4321">
                 </div>
 
-                <div class="profile-edit-field">
-                    <label for="editCpf">CPF</label>
-                    <input
-                        type="text"
-                        id="editCpf"
-                        name="cpf"
-                        placeholder="Não informado"
-                        disabled>
-
-                    <span class="profile-edit-lock-hint">
-                        <i class="bi bi-lock"></i>
-                        CPF não pode ser alterado
-                    </span>
-                </div>
-
                 <div class="avatar-modal-actions">
 
                     <button
@@ -622,7 +600,7 @@
 
 <?php include __DIR__ . "/includes/scripts-app.php"; ?>
 <script src="js/password-toggle.js?v=1"></script>
-<script src="js/perfil.js?v=10"></script>
+<script src="js/perfil.js?v=12"></script>
 <script src="js/devices.js?v=2"></script>
 </body>
 </html>

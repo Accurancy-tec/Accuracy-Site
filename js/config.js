@@ -12,7 +12,7 @@
 (function () {
     "use strict";
 
-    const API_PUBLICADA = "https://tcc3edsmodetecgr2.websiteseguro.com/accuracyApi";
+    const API_PUBLICADA = "https://accuracyappapi-pwuy.onrender.com";
 
     let escolhida = "";
     try {

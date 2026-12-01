@@ -55,7 +55,7 @@
   <h2>O Accuracy em números</h2>
   <p class="small" style="font-size:15px;margin:0">Um resumo do que o projeto já oferece.</p>
   <div class="nums reveal">
-    <div class="card num"><b class="count" data-to="40" data-dur="1200">40</b><span class="small">Ativos com cotação</span></div>
+    <div class="card num"><b class="count" data-to="+4000" data-dur="1200">+4000</b><span class="small">Ativos com cotação</span></div>
     <div class="card num"><b class="count" data-to="5" data-dur="1200">5</b><span class="small">Cursos de educação financeira</span></div>
     <div class="card num"><b>∞</b><span class="small">Carteiras: crie quantas quiser</span></div>
     <div class="card num"><b class="count" data-to="100" data-suffix="%" data-dur="1200">100%</b><span class="small">Gratuito</span></div>
